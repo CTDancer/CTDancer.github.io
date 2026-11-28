@@ -16,6 +16,7 @@ sources = [
     Path(".github/figure-tools/node_modules/mathjax-full/es5/tex-svg.js"),
     root / "assets/js/scientific-figure.js",
     root / "assets/js/qm-visualizations.js",
+    root / "assets/js/qm-v3-visualizations.js",
 ]
 js = "\n".join(p.read_text().replace("</script", "<\\/script") for p in sources)
 html = html.replace("</body>", "<script>" + js + "</script></body>")
@@ -25,36 +26,36 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_content(html, wait_until="domcontentloaded")
-    page.wait_for_function('document.querySelectorAll(".qm-controls:not([hidden])").length === 4', timeout=30000)
-    assert page.locator("#note-content .note-math-inline mjx-container").count() == 156
-    assert page.locator("#note-content .note-math-display mjx-container").count() == 45
+    page.wait_for_function('document.querySelectorAll(".sf-controls:not([hidden])").length === 5', timeout=30000)
+    assert page.locator("#note-content .note-math-inline mjx-container").count() == 200
+    assert page.locator("#note-content .note-math-display mjx-container").count() == 47
     emphasized = page.locator("#note-content .note-math-emphasis")
-    assert emphasized.count() == 8
-    assert emphasized.locator("mjx-container").count() == 8
+    assert emphasized.count() == 13
+    assert emphasized.locator("mjx-container").count() == 13
     for label in emphasized.all():
         assert label.locator("mjx-container svg").evaluate("(e)=>getComputedStyle(e).color") == "rgb(48, 108, 83)"
         assert "\\boxed" not in label.get_attribute("data-tex")
         assert label.locator('[data-mml-node="menclose"]').count() == 0
-    for key, val in [("born-oppenheimer", 3.5), ("orbital-interference", 180), ("density-marginalization", 1.4), ("density-matrix-coherence", 180)]:
-        fig = page.locator(f'figure[data-qm-kind="{key}"]')
+    for key, val in [("interference-v3", 180), ("born-oppenheimer", 3.5), ("orbital-interference", 180), ("density-marginalization", 1.4), ("coherence-v3", 180)]:
+        fig = page.locator(f'figure[data-sf-kind="{key}"]')
         slider = fig.locator("input")
         slider.evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))}', str(val))
         assert float(slider.input_value()) == val
         assert fig.locator(".sf-math").count() > 1
         assert fig.locator('[data-mml-node="merror"]').count() == 0
-        fig.locator("[data-qm-reset]").click()
-    fig = page.locator('figure[data-qm-kind="density-matrix-coherence"]')
-    fig.locator("[data-qm-play]").click()
-    page.wait_for_function('Number(document.querySelector("#qm-density-matrix-coherence").value)>0')
-    fig.locator("[data-qm-play]").click()
+        fig.locator("[data-sf-reset]").click()
+    fig = page.locator('figure[data-sf-kind="coherence-v3"]')
+    fig.locator("[data-sf-play]").click()
+    page.wait_for_function('Number(document.querySelector("#sf-control-coherence-v3").value)>0')
+    fig.locator("[data-sf-play]").click()
     stopped = fig.locator("input").input_value()
     page.wait_for_timeout(300)
     assert fig.locator("input").input_value() == stopped
-    fig.locator("[data-qm-reset]").click()
+    fig.locator("[data-sf-reset]").click()
     assert fig.locator("input").input_value() == "0"
     assert page.locator('[data-mml-node="merror"]').count() == 0
     assert not errors, errors
     page.set_viewport_size({"width": 390, "height": 844})
-    assert fig.locator(".qm-graphic").evaluate("(e)=>e.clientWidth<e.scrollWidth")
+    assert fig.locator(".sf-graphic").evaluate("(e)=>e.clientWidth<e.scrollWidth")
     browser.close()
-print("Browser: all 201 article equations, four sliders, playback/reset, and mobile figure overflow verified.")
+print("Browser: all 247 article equations, five sliders, playback/reset, and mobile figure overflow verified.")

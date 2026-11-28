@@ -9,5 +9,5 @@
     <div class="sf-buttons"><button type="button" data-sf-play aria-pressed="false">Play sweep</button><button type="button" data-sf-reset>Reset</button><span>{{ include.progression | default: "Parameter sweep, not physical time" | escape }}</span></div>
   </div>
   {% endif %}
-  <figcaption>{% if include.title %}<strong>{{ include.title | escape }}</strong> {% endif %}{{ include.caption | escape }} <a class="sf-full" href="{{ sf_src }}">Static figure</a></figcaption>
+  <figcaption>{% if include.title %}<strong>{{ include.title | escape }}</strong> {% endif %}{{ include.caption | escape }} <a class="sf-full" href="{{ sf_src }}">Static figure</a>{% if include.gif %} · <a class="sf-full" href="{{ include.gif | relative_url }}">GIF animation</a>{% endif %}</figcaption>
 </figure>
