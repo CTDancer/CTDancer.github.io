@@ -20,7 +20,7 @@ author_profile: false
 <a href="#topic-{{ topic.name | slugify }}" class="notes-topic"><strong>{{ topic.name | escape }}</strong></a>
 {% endfor %}
 </nav>
-{% assign entries = site.notes | sort: "date" | reverse %}
+{% assign entries = site.notes | sort: "learning_order", "last" %}
 {% for topic in site.data.note_topics %}
 <section class="notes-group" id="topic-{{ topic.name | slugify }}">
 <h2>{{ topic.name | escape }}</h2>
@@ -46,7 +46,7 @@ author_profile: false
 {% unless recognized %}
 <section class="notes-group" id="topic-{{ group.name | slugify }}">
 <h2>{{ group.name | default: "Other" | escape }}</h2>
-{% assign other_entries = group.items | sort: "date" | reverse %}
+{% assign other_entries = group.items | sort: "learning_order", "last" %}
 {% for note in other_entries %}{% include note-card.html note=note %}{% endfor %}
 </section>
 {% endunless %}

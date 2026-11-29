@@ -1,6 +1,7 @@
 ---
 title: "What Is a Molecule, Quantum Mechanically?"
 category: Physics
+learning_order: 1
 date: 2026-11-27
 updated: 2026-11-28
 tags: [Quantum Mechanics, Quantum Chemistry, Electronic Structure, Density Matrices]

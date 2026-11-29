@@ -1,6 +1,7 @@
 ---
 title: "Descriptive title"
 category: Physics
+learning_order: 1 # Set the appropriate reading order within the category; do not reuse blindly.
 date: YYYY-MM-DD
 tags: [Tag One, Tag Two]
 summary: "One or two sentences describing the note."

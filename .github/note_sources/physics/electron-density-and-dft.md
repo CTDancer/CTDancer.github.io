@@ -1,6 +1,7 @@
 ---
 title: "Can Electron Density Describe an Entire Molecule?"
 category: Physics
+learning_order: 3
 date: 2026-11-29
 tags: [Quantum Mechanics, Quantum Chemistry, Electron Density, Density Functional Theory]
 summary: "From the Hohenberg–Kohn theorems to Kohn–Sham density functional theory"

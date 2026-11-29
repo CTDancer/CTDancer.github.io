@@ -177,6 +177,7 @@ jobs:
           print("Eight figures, five interactive controls, static images and GIF verified.")
           PY
           python3 .github/scripts/test_note_style.py
+          python3 .github/scripts/check_note_order.py
           node --check assets/js/notes.js
           node --check assets/js/mathjax-config.js
       - name: Verify math and interactive scientific figures in Chromium

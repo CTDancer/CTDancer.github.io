@@ -1,6 +1,7 @@
 ---
 title: "What Is a Chemical Bond, Really?"
 category: Physics
+learning_order: 2
 date: 2026-11-29
 tags: [Quantum Mechanics, Quantum Chemistry, Chemical Bonding, Electronic Structure]
 summary: "How electronic structure gives rise to bonding, bond strength, and chemical reactions"
