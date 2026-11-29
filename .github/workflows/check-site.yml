@@ -74,6 +74,44 @@ jobs:
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-v3-visualizations.js
           python3 .github/scripts/prepare_note.py .github/note_sources/physics/quantum-mechanics-of-chemical-bonds.md _notes/physics/quantum-mechanics-of-chemical-bonds.md --check --rendered _site/notes/physics/quantum-mechanics-of-chemical-bonds/index.html --tables 1 --rows 4 --headings 10
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-bond-visualizations.js
+          python3 .github/scripts/prepare_note.py .github/note_sources/physics/electron-density-and-dft.md _notes/physics/electron-density-and-dft.md --check --rendered _site/notes/physics/electron-density-and-dft/index.html --tables 1 --rows 5 --headings 10
+          NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-dft-visualizations.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          page = root / "notes/physics/electron-density-and-dft/index.html"
+          class DFT(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.figures = []
+                  self.images = []
+                  self.controls = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "figure" and "data-sf-kind" in a:
+                      self.figures.append(a["data-sf-kind"])
+                  if tag == "img" and a.get("src", "").startswith("/images/notes/electron-density-and-dft/"):
+                      self.images.append(a["src"])
+                  if tag == "input" and a.get("id", "").startswith("sf-control-"):
+                      self.controls += 1
+          parser = DFT()
+          html = page.read_text()
+          parser.feed(html)
+          assert len(parser.figures) == len(set(parser.figures)) == 7, parser.figures
+          assert len(parser.images) == 7 and parser.controls == 3
+          for src in parser.images:
+              image = root / src.lstrip("/")
+              assert image.is_file() and 'class="sf-math"' in image.read_text(), src
+          gif = root / "images/notes/electron-density-and-dft/scf-iterations.gif"
+          assert gif.read_bytes().startswith((b"GIF87a", b"GIF89a"))
+          assert "scf-iterations.gif" in html
+          notes = json.loads((root / "notes/search.json").read_text())
+          matches = [n for n in notes if n["title"] == "Can Electron Density Describe an Entire Molecule?"]
+          assert len(matches) == 1 and "Hubbard" in matches[0]["content"]
+          print("Part III: seven SVGs, three interactive figures, GIF and full-text search verified.")
+          PY
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -147,4 +185,5 @@ jobs:
           python3 -m playwright install --with-deps chromium
           python3 .github/scripts/check_figure_browser.py
           python3 .github/scripts/check_bond_figure_browser.py
+          python3 .github/scripts/check_dft_figure_browser.py
           python3 .github/scripts/check_notes_layout.py
