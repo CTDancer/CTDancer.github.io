@@ -31,7 +31,7 @@ jobs:
       - name: Check generated pages, publications and search index
         run: |
           ruby -rjson -e '
-            paths = %w[index.html publications/index.html cv/index.html notes/index.html notes/physics/quantum-mechanics-of-molecules/index.html notes/search.json]
+            paths = %w[index.html publications/index.html cv/index.html notes/index.html notes/physics/quantum-mechanics-of-molecules/index.html notes/physics/quantum-mechanics-of-chemical-bonds/index.html notes/search.json]
             paths.each { |p| abort("Missing output: #{p}") unless File.file?(File.join("_site",p)) }
             publications = File.read("_site/publications/index.html")
             abort("Missing nine publication entries") unless publications.scan(/class="publication-entry"/).size == 9
@@ -72,6 +72,41 @@ jobs:
           python3 .github/scripts/prepare_note.py .github/note_sources/physics/quantum-mechanics-of-molecules.md _notes/physics/quantum-mechanics-of-molecules.md --check --rendered _site/notes/physics/quantum-mechanics-of-molecules/index.html --tables 1 --rows 3 --headings 11
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-visualizations.js
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-v3-visualizations.js
+          python3 .github/scripts/prepare_note.py .github/note_sources/physics/quantum-mechanics-of-chemical-bonds.md _notes/physics/quantum-mechanics-of-chemical-bonds.md --check --rendered _site/notes/physics/quantum-mechanics-of-chemical-bonds/index.html --tables 1 --rows 4 --headings 10
+          NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-bond-visualizations.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          html = (root / "notes/physics/quantum-mechanics-of-chemical-bonds/index.html").read_text()
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.figures = []
+                  self.images = []
+                  self.controls = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "figure" and "data-sf-kind" in a:
+                      self.figures.append(a["data-sf-kind"])
+                  if tag == "img" and a.get("src", "").startswith("/images/notes/chemical-bonds/"):
+                      self.images.append(a["src"])
+                  if tag == "input" and a.get("id", "").startswith("sf-control-"):
+                      self.controls += 1
+          check = Check()
+          check.feed(html)
+          assert len(set(check.figures)) == len(check.figures) == 7, check.figures
+          assert len(check.images) == 7
+          assert check.controls == 3
+          for image in check.images:
+              path = root / image.lstrip("/")
+              assert path.is_file() and 'class="sf-math"' in path.read_text(), image
+          notes = json.loads((root / "notes/search.json").read_text())
+          matches = [n for n in notes if n["title"] == "What Is a Chemical Bond, Really?"]
+          assert len(matches) == 1 and "Heitler" in matches[0]["content"]
+          print("Part II: seven SVGs, three interactive figures and full-text index verified.")
+          PY
           node --check assets/js/scientific-figure.js
           python3 - <<'PY'
           from pathlib import Path
@@ -111,4 +146,5 @@ jobs:
           python3 -m pip install playwright==1.57.0
           python3 -m playwright install --with-deps chromium
           python3 .github/scripts/check_figure_browser.py
+          python3 .github/scripts/check_bond_figure_browser.py
           python3 .github/scripts/check_notes_layout.py
