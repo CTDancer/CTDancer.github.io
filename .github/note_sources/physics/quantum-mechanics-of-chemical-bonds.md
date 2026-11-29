@@ -23,7 +23,7 @@ $$
 \hat H(R)=-\frac12\nabla^2-\frac1{r_A}-\frac1{r_B}+\frac1R.
 $$
 
-There is no term for a bond. The first term is the electron’s kinetic energy, the next two are its attractions to the protons, and the final term accounts for repulsion between the protons. At every distance $R$, we can solve the Schrödinger equation for the lowest electronic state and evaluate the total energy $U(R)$. This is the Born–Oppenheimer potential energy curve introduced in Part I.
+There is no term for a bond. The first term is the electron’s kinetic energy, the next two are its attractions to the protons, and the final term accounts for repulsion between the protons. At every distance $R$, we can solve the Schrödinger equation for the lowest electronic state and evaluate the total energy $U(R)$. This is the Born–Oppenheimer potential energy curve introduced in [Part I](/notes/physics/quantum-mechanics-of-molecules/).
 
 When the nuclei are infinitely far apart, the lowest-energy arrangement is a hydrogen atom and a bare proton, with total energy $-0.5$ hartree. If there is a finite distance at which $U(R)$ is lower than this separated limit, the system can be energetically bound. If we compress it far enough, the nuclear repulsion eventually becomes enormous. Between these extremes there may be an energy minimum, an equilibrium separation at which neither stretching nor compression lowers the energy.
 
@@ -35,7 +35,7 @@ What happens to the electron as we bring the protons together? That is where the
 
 ### From interference to an energy difference
 
-Recall the hydrogen $1s$ orbital from Part I: $\phi(\mathbf r)=\pi^{-1/2}e^{-r}$, where the nucleus is at the origin. Place one copy, $\phi_A$, on the first proton and another, $\phi_B$, on the second. At large separations they hardly overlap. At smaller separations, both functions have nonzero amplitudes in the space between the nuclei.
+Recall the hydrogen $1s$ orbital from [Part I](/notes/physics/quantum-mechanics-of-molecules/): $\phi(\mathbf r)=\pi^{-1/2}e^{-r}$, where the nucleus is at the origin. Place one copy, $\phi_A$, on the first proton and another, $\phi_B$, on the second. At large separations they hardly overlap. At smaller separations, both functions have nonzero amplitudes in the space between the nuclei.
 
 There are two especially simple ways to combine them: add them or subtract them. For real, normalized hydrogen orbitals, define their overlap $S=\langle\phi_A|\phi_B\rangle$. The normalized combinations are
 
@@ -50,7 +50,7 @@ $$
 |\psi_\pm|^2=\frac{\phi_A^2+\phi_B^2\pm2\phi_A\phi_B}{2(1\pm S)}.
 $$
 
-The cross term is the interference term we encountered in Part I. In the plus combination, the amplitudes reinforce each other. In the minus combination, they cancel halfway between the nuclei, producing a **node**, a plane on which the wavefunction is zero. These are the simplest examples of bonding and antibonding orbitals.
+The cross term is the interference term we encountered in [Part I](/notes/physics/quantum-mechanics-of-molecules/). In the plus combination, the amplitudes reinforce each other. In the minus combination, they cancel halfway between the nuclei, producing a **node**, a plane on which the wavefunction is zero. These are the simplest examples of bonding and antibonding orbitals.
 
 {% include scientific-figure.html id="bond-interference" src="/images/notes/chemical-bonds/bond-interference.svg" title="Figure 1. Signed wavefunctions and their densities." alt="Normalized one-electron bonding and antibonding wavefunctions and their densities at the same nuclear separation. Colors above show the sign of the wavefunction; the lower panels show its squared amplitude along the internuclear axis." caption="Analytical fixed-exponent hydrogen 1s LCAO model at R = 2.5 bohr. Both orbitals are normalized in three dimensions. Blue and rose encode positive and negative wavefunction amplitudes on a shared absolute scale, not charge. The two green curves show the corresponding densities on the internuclear axis with identical limits. The antibonding midpoint is a node." %}
 
@@ -126,7 +126,7 @@ In ethene ($\mathrm{C}_2\mathrm H_4$), the carbon–carbon double bond is conven
 
 ### Covalent and ionic: changing the relative site energies
 
-Hydrogen has a useful symmetry: both nuclei attract the electron in the same way. When atoms are different, they need not be equally favorable places for an electron to reside. We can illustrate the effect using the orthonormal two-site model from Part I. Let the energy of an electron at site A exceed that at B by $\Delta$. Set the average site energy to zero and write
+Hydrogen has a useful symmetry: both nuclei attract the electron in the same way. When atoms are different, they need not be equally favorable places for an electron to reside. We can illustrate the effect using the orthonormal two-site model from [Part I](/notes/physics/quantum-mechanics-of-molecules/). Let the energy of an electron at site A exceed that at B by $\Delta$. Set the average site energy to zero and write
 
 $$
 H=\begin{pmatrix}\Delta/2&-t\\-t&-\Delta/2\end{pmatrix},\qquad t>0.
@@ -186,7 +186,7 @@ N_b-N_a & N_b+N_a
 \end{aligned}
 $$
 
-The diagonal elements count electrons on each site. The off-diagonal element $P_{AB}=(N_b-N_a)/2$ is precisely the bond order in this model. The same density-matrix expression is used for pi-bond orders in simple Hückel models. It retains the constructive or destructive phase relationship between the two sites. With the Hamiltonian from Part I, whose off-diagonal elements are $-t$, the corresponding one-electron energy is
+The diagonal elements count electrons on each site. The off-diagonal element $P_{AB}=(N_b-N_a)/2$ is precisely the bond order in this model. The same density-matrix expression is used for pi-bond orders in simple Hückel models. It retains the constructive or destructive phase relationship between the two sites. With the Hamiltonian from [Part I](/notes/physics/quantum-mechanics-of-molecules/), whose off-diagonal elements are $-t$, the corresponding one-electron energy is
 
 $$
 \operatorname{Tr}(PH)=-2tP_{AB}.
@@ -229,7 +229,7 @@ Multiplying by the antisymmetric spin singlet gives a valid antisymmetric two-el
 
 {% include scientific-figure.html id="bond-dissociation" src="/images/notes/chemical-bonds/bond-dissociation.svg" title="Figure 5. Identical populations do not imply identical joint probabilities." alt="Joint site probabilities in the large-separation limit. The doubly occupied bonding orbital contains ionic configurations, while the neutral singlet dissociation state contains only configurations with one electron on each atom. Both have identical one-electron site populations." caption="In the zero-overlap two-orbital limit, the four cells show normalized joint probabilities for the two coordinate labels, not distinguishable electron identities. Rose outlines mark same-site ionic configurations. These have total probability one half in the doubly occupied bonding state and zero in the neutral Heitler–London singlet. Both have one electron per site on average." %}
 
-Remarkably, the two states have the same average electron population at each site: one electron on A and one on B. The difference lies in the joint distribution, which requires more than the diagonal density. This is exactly why Part I introduced the pair density and the 2-RDM. Electron–electron repulsion is sensitive to whether the electrons occur together, not merely to the average population of each atom.
+Remarkably, the two states have the same average electron population at each site: one electron on A and one on B. The difference lies in the joint distribution, which requires more than the diagonal density. This is exactly why [Part I](/notes/physics/quantum-mechanics-of-molecules/) introduced the pair density and the 2-RDM. Electron–electron repulsion is sensitive to whether the electrons occur together, not merely to the average population of each atom.
 
 The same correction can be expressed in molecular-orbital language. Define the antibonding orbital $u=(A-B)/\sqrt2$. Expanding the two products shows that
 
@@ -245,7 +245,7 @@ A bond can thus lose its stabilizing electronic structure through changes in coh
 
 We have discussed several ways to describe electrons and bonding. To connect these descriptions to measurable molecular properties, we return to the energy curve from Section 1.
 
-In a general molecule, the energy depends on all nuclear coordinates $\mathbf R$. In the clamped-nuclei Coulomb model it can be decomposed into four terms using the electronic quantities from Part I:
+In a general molecule, the energy depends on all nuclear coordinates $\mathbf R$. In the clamped-nuclei Coulomb model it can be decomposed into four terms using the electronic quantities from [Part I](/notes/physics/quantum-mechanics-of-molecules/):
 
 $$
 \textcolor{#306c53}{U(\mathbf R)=T_e[\gamma]+V_{en}[n;\mathbf R]+V_{ee}[n_2]+V_{nn}(\mathbf R).}
@@ -330,9 +330,9 @@ For reactions in solution, temperature, solvent organization, and the number of 
 
 A chemical drawing is a compact description of a molecular geometry and its electronic structure. The lines are not extra objects in the underlying Hamiltonian. Rather, the laws of quantum mechanics allow electrons and nuclei to adopt arrangements with characteristic energies, distributions, and responses to displacement. Those arrangements give rise to the bonds we draw.
 
-Three kinds of information that we encountered in Part I now have distinct roles. Electron density tells us where charge is distributed. The one-particle density matrix retains the coherence that allows electrons to be shared between sites. The two-particle density matrix contains information about correlations that become especially important as bonds break. All of these are connected to the total energy, from which equilibrium geometries, stiffnesses, dissociation energies, and reaction barriers can be obtained.
+Three kinds of information that we encountered in [Part I](/notes/physics/quantum-mechanics-of-molecules/) now have distinct roles. Electron density tells us where charge is distributed. The one-particle density matrix retains the coherence that allows electrons to be shared between sites. The two-particle density matrix contains information about correlations that become especially important as bonds break. All of these are connected to the total energy, from which equilibrium geometries, stiffnesses, dissociation energies, and reaction barriers can be obtained.
 
-Yet electronic density has a special status. If it generally loses phase and pair information, how can density functional theory use it as the central variable for calculating ground-state molecular energies? That apparent contradiction is the subject of Part III, *Can Electron Density Describe an Entire Molecule?*
+Yet electronic density has a special status. If it generally loses phase and pair information, how can density functional theory use it as the central variable for calculating ground-state molecular energies? That apparent contradiction is the subject of [Part III](/notes/physics/electron-density-and-dft/), *Can Electron Density Describe an Entire Molecule?*
 
 ## Optional mathematical notes
 

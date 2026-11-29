@@ -9,7 +9,7 @@ figure_scripts:
   - /assets/js/qm-dft-visualizations.js
 ---
 
-In Part II, we saw that two electrons can have the correct average population on each hydrogen atom and still be described incorrectly. A model of a stretched hydrogen molecule might predict one electron per atom on average, yet allow both electrons to occupy the same atom half of the time. The electron density alone does not directly tell us whether this happens.
+In [Part II](/notes/physics/quantum-mechanics-of-chemical-bonds/), we saw that two electrons can have the correct average population on each hydrogen atom and still be described incorrectly. A model of a stretched hydrogen molecule might predict one electron per atom on average, yet allow both electrons to occupy the same atom half of the time. The electron density alone does not directly tell us whether this happens.
 
 Now consider one of the most widely used approaches in quantum chemistry: density functional theory (DFT). Its starting point is that we can describe the ground-state electronic structure of a molecule using just its electron density. How can this be possible if reducing a wavefunction to a density loses information?
 
@@ -203,7 +203,7 @@ $$
 E_{\mathrm H}[n]=\frac12\iint\frac{n(\mathbf r)n(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3\mathbf r\,d^3\mathbf r'.
 $$
 
-The factor $1/2$ prevents counting each pair of volume elements twice. Compare this with the expression in Part I that uses the true pair density $n_2(\mathbf r,\mathbf r')$. Replacing $n_2$ with $n(\mathbf r)n(\mathbf r')$ ignores exchange and correlation, and even introduces spurious self-repulsion for one electron.
+The factor $1/2$ prevents counting each pair of volume elements twice. Compare this with the expression in [Part I](/notes/physics/quantum-mechanics-of-molecules/) that uses the true pair density $n_2(\mathbf r,\mathbf r')$. Replacing $n_2$ with $n(\mathbf r)n(\mathbf r')$ ignores exchange and correlation, and even introduces spurious self-repulsion for one electron.
 
 We now collect everything the reference kinetic and Hartree terms miss into the **exchange–correlation functional**:
 
@@ -277,7 +277,7 @@ $$
 \textcolor{#306c53}{\left[-\frac12\nabla^2+v_s(\mathbf r)\right]\varphi_k(\mathbf r)=\epsilon_k\varphi_k(\mathbf r).}\tag{9}
 $$
 
-These look remarkably like the one-electron Schrödinger equation from Part I. The difference is that $v_s$ contains the density produced by all occupied orbitals, including the one we are solving for. The equations are therefore coupled through their common density.
+These look remarkably like the one-electron Schrödinger equation from [Part I](/notes/physics/quantum-mechanics-of-molecules/). The difference is that $v_s$ contains the density produced by all occupied orbitals, including the one we are solving for. The equations are therefore coupled through their common density.
 
 In a practical calculation, we start from a trial density, perhaps a sum of isolated-atom densities. We construct $v_s$, solve Eq. (9), occupy the appropriate orbitals, and calculate a new density. If that density is different from the one we started with, we update the trial density and repeat. This is the *self-consistent field* (SCF) procedure.
 
@@ -334,7 +334,7 @@ The important point is that these approximations target the same unknown physics
 
 Ground-state DFT gives us an exact theoretical framework, not a promise that a particular approximation will work. Two situations make this distinction especially visible.
 
-First, return to the stretched hydrogen molecule from Part II. Its exact spin-singlet state at large separation has strong correlation: the two electrons are predominantly on different atoms. A spin-restricted KS description can give the symmetric density with a doubly occupied orbital, just as in the Hubbard example, but that orbital does not describe the correct joint probabilities. There is nothing wrong with this in exact DFT; its functional must supply the correct energy. Common approximations, however, can give large dissociation-energy errors in this regime. Allowing different spin densities on the two atoms may improve approximate energies, but the resulting broken-symmetry determinant is not the exact spin-singlet wavefunction [9].
+First, return to the stretched hydrogen molecule from [Part II](/notes/physics/quantum-mechanics-of-chemical-bonds/). Its exact spin-singlet state at large separation has strong correlation: the two electrons are predominantly on different atoms. A spin-restricted KS description can give the symmetric density with a doubly occupied orbital, just as in the Hubbard example, but that orbital does not describe the correct joint probabilities. There is nothing wrong with this in exact DFT; its functional must supply the correct energy. Common approximations, however, can give large dissociation-energy errors in this regime. Allowing different spin densities on the two atoms may improve approximate energies, but the resulting broken-symmetry determinant is not the exact spin-singlet wavefunction [9].
 
 Second, suppose we gradually remove an electron from an isolated molecule in an ensemble sense. A fractional electron number does not mean a fraction of a single electron was cut off. It means preparing systems with different integer electron numbers with different probabilities. For $0\leq\alpha\leq1$, the exact ensemble energy between adjacent stable integer ground states is
 
@@ -370,7 +370,7 @@ The Levy search turns this observation into a variational principle: for each tr
 
 DFT therefore achieves something subtler than simply throwing away the wavefunction. It changes which information we represent explicitly and which information is recovered through an energy functional. The difficulty has not disappeared; it has been concentrated in a different mathematical object.
 
-In the next article, we will change our question. Suppose a molecule has already reached its ground state. What happens if we change the external potential slightly? How does a perturbation at one point change the electron density somewhere else? We now have the language needed to study electronic response.
+In the [next article](/notes/physics/electric-fields-and-electronic-response/), we will change our question. Suppose a molecule has already reached its ground state. What happens if we change the external potential slightly? How does a perturbation at one point change the electron density somewhere else? We now have the language needed to study electronic response.
 
 ## Optional mathematical notes
 

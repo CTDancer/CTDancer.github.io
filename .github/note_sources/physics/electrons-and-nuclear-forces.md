@@ -9,11 +9,11 @@ figure_scripts:
   - /assets/js/qm-nuclear-force-visualizations.js
 ---
 
-Imagine stretching a hydrogen molecule a little and releasing it. Its two nuclei move back toward each other. We know from Part II that the molecule has a lower energy at its equilibrium bond length, but what actually pulls the nuclei back? And if an electric field redistributes the electrons, as we saw in Parts IV and V, how does that redistribution change the pull on a nucleus?
+Imagine stretching a hydrogen molecule a little and releasing it. Its two nuclei move back toward each other. We know from [Part II](/notes/physics/quantum-mechanics-of-chemical-bonds/) that the molecule has a lower energy at its equilibrium bond length, but what actually pulls the nuclei back? And if an electric field redistributes the electrons, as we saw in Parts [IV](/notes/physics/electric-fields-and-electronic-response/) and [V](/notes/physics/why-molecules-respond-differently/), how does that redistribution change the pull on a nucleus?
 
 There is a remarkable answer. Although a many-electron wavefunction may be extremely complicated, the force on a nucleus in an exact electronic eigenstate of a Coulomb molecule can be written in terms of its electron density and the positions of the other nuclei. The quantum mechanics determines the density; electrostatics then tells us how that density pulls on the nuclei.
 
-The result follows from the **Hellmann–Feynman theorem**. We will derive it, use it to connect electronic response to nuclear forces, and then see how those forces determine molecular motion. I assume the basic quantum-mechanical notation and static response theory from Parts I–V. Unless otherwise noted, we use atomic units, in which the elementary charge, electron mass, reduced Planck constant and Coulomb constant are set to one.
+The result follows from the **Hellmann–Feynman theorem**. We will derive it, use it to connect electronic response to nuclear forces, and then see how those forces determine molecular motion. I assume the basic quantum-mechanical notation and static response theory from Parts [I](/notes/physics/quantum-mechanics-of-molecules/), [II](/notes/physics/quantum-mechanics-of-chemical-bonds/), [III](/notes/physics/electron-density-and-dft/), [IV](/notes/physics/electric-fields-and-electronic-response/), and [V](/notes/physics/why-molecules-respond-differently/). Unless otherwise noted, we use atomic units, in which the elementary charge, electron mass, reduced Planck constant and Coulomb constant are set to one.
 
 ## 1. A force is the slope of an energy landscape
 
@@ -81,7 +81,7 @@ We only need the eigenstate at the parameter value of interest and the explicit 
   <figcaption><strong>Figure 2. Why the state-derivative terms cancel.</strong> A real two-dimensional normalized state illustrates tangency. In the general complex Hilbert space, the real part of the state–derivative overlap is zero. For a normalized exact eigenstate the two terms cancel, leaving the explicit Hamiltonian derivative. This does not imply a stationary wavefunction. <a class="sf-full" href="/images/notes/electrons-and-nuclear-forces/hellmann-feynman.svg">Static figure</a></figcaption>
 </figure>
 
-**A familiar example.** In Part IV, lowering the energy of site A in a two-site model gave us the Hamiltonian
+**A familiar example.** In [Part IV](/notes/physics/electric-fields-and-electronic-response/), lowering the energy of site A in a two-site model gave us the Hamiltonian
 
 $$
 H(u)=\begin{pmatrix}-u&-t\\-t&0\end{pmatrix},
@@ -100,7 +100,7 @@ $$
 \frac{dE_0}{du}=-\langle\Psi_0|\hat n_A|\Psi_0\rangle=-n_A.
 $$
 
-The slope of the energy curve is just minus the probability of finding the electron on A. No derivative of the state was needed. This example also gives the density–energy relation from Part IV: for a local potential perturbation, the corresponding energy derivative is the density integrated against the perturbation.
+The slope of the energy curve is just minus the probability of finding the electron on A. No derivative of the state was needed. This example also gives the density–energy relation from [Part IV](/notes/physics/electric-fields-and-electronic-response/): for a local potential perturbation, the corresponding energy derivative is the density integrated against the perturbation.
 
 ## 3. Why the electron density determines nuclear forces
 
@@ -118,7 +118,7 @@ $$
 \mathbf F_A=-\left\langle\Psi\middle|\nabla_{\mathbf R_A}\hat H_e\middle|\Psi\right\rangle-\nabla_{\mathbf R_A}V_{nn}.
 $$
 
-Look closely at the Hamiltonian. Neither the electron kinetic-energy operator nor the electron–electron repulsion explicitly depends on $\mathbf R_A$. Only the electron–nucleus attraction changes explicitly when that nucleus is displaced. Its derivative is a sum of one-electron functions, which we can evaluate using the density $n(\mathbf r)$ from Part I. In general, $\langle\sum_i f(\mathbf r_i)\rangle=\int n(\mathbf r)f(\mathbf r)\,d^3\mathbf r$.
+Look closely at the Hamiltonian. Neither the electron kinetic-energy operator nor the electron–electron repulsion explicitly depends on $\mathbf R_A$. Only the electron–nucleus attraction changes explicitly when that nucleus is displaced. Its derivative is a sum of one-electron functions, which we can evaluate using the density $n(\mathbf r)$ from [Part I](/notes/physics/quantum-mechanics-of-molecules/). In general, $\langle\sum_i f(\mathbf r_i)\rangle=\int n(\mathbf r)f(\mathbf r)\,d^3\mathbf r$.
 
 For the Coulomb potential, differentiation gives $\nabla_{\mathbf R_A}|\mathbf r-\mathbf R_A|^{-1}=(\mathbf r-\mathbf R_A)/|\mathbf r-\mathbf R_A|^3$. Substituting and differentiating the nuclear repulsion, we obtain
 
@@ -138,7 +138,7 @@ The first line is the repulsion exerted by the other nuclei. The second is the a
 
 Equation (3) is an exact statement for the specified all-electron Coulomb Hamiltonian and electronic eigenstate [1,2]. This is not a classical approximation to the electrons. Exchange, electron correlation and electron kinetic energy all help determine the quantum-mechanical density appearing in the integral. They do not require additional explicit terms in the force expression for this Hamiltonian.
 
-Notice the distinction from Part I. To evaluate the total electronic energy of an arbitrary state directly, we generally need more than its density: for example, the kinetic energy involves the 1-RDM. Yet the first derivative of the eigenstate energy with respect to a nuclear coordinate can be calculated from the density. The reason is not that those other quantities cease to matter. It is that their operators have no explicit dependence on that nuclear coordinate, and Eq. (2) accounts for the implicit wavefunction dependence.
+Notice the distinction from [Part I](/notes/physics/quantum-mechanics-of-molecules/). To evaluate the total electronic energy of an arbitrary state directly, we generally need more than its density: for example, the kinetic energy involves the 1-RDM. Yet the first derivative of the eigenstate energy with respect to a nuclear coordinate can be calculated from the density. The reason is not that those other quantities cease to matter. It is that their operators have no explicit dependence on that nuclear coordinate, and Eq. (2) accounts for the implicit wavefunction dependence.
 
 This also explains why merely counting electrons on two atoms cannot determine their force. The integrand includes both a direction and a distance-dependent weight. Charge placed on one side of a nucleus pulls differently from the same charge placed on the other side. A spherical density centered at an isolated nucleus gives zero net electronic force by angular cancellation, even though every tiny volume attracts the nucleus.
 
@@ -161,7 +161,7 @@ The first term is the direct force change; the second is the density-mediated ch
   <figcaption><strong>Figure 4. Direct and density-mediated force.</strong> A prescribed electrostatic field acts directly on nuclei and indirectly through the electronic density. The direct and induced contributions can reinforce or oppose one another. The spectral contribution depends on both the external perturbation matrix element and the nuclear-force matrix element. <a class="sf-full" href="/images/notes/electrons-and-nuclear-forces/force-paths.svg">Static figure</a></figcaption>
 </figure>
 
-We already know how to calculate the second term for a weak static perturbation. Part IV gave us the density response kernel $\chi(\mathbf r,\mathbf r')=\delta n(\mathbf r)/\delta v(\mathbf r')$. Define the vector
+We already know how to calculate the second term for a weak static perturbation. [Part IV](/notes/physics/electric-fields-and-electronic-response/) gave us the density response kernel $\chi(\mathbf r,\mathbf r')=\delta n(\mathbf r)/\delta v(\mathbf r')$. Define the vector
 
 $$
 \mathbf g_A(\mathbf r)=Z_A\frac{\mathbf r-\mathbf R_A}{|\mathbf r-\mathbf R_A|^3}.
@@ -181,7 +181,7 @@ $$
 \textcolor{#306c53}{\delta\mathbf F_A^{\mathrm{ind}}=-2\operatorname{Re}\sum_{m\ne0}\frac{\mathbf b_{Am}V_{m0}}{\Delta E_m}.}\tag{6}
 $$
 
-Each electronic excitation contributes only if the external potential couples to it and its transition density couples to the nuclear force. A large density response alone does not guarantee a large force change on a chosen nucleus: density changes at different positions can cancel in the force integral. The nondegenerate, static, weak-perturbation assumptions of Part IV apply to Eqs. (5)–(6).
+Each electronic excitation contributes only if the external potential couples to it and its transition density couples to the nuclear force. A large density response alone does not guarantee a large force change on a chosen nucleus: density changes at different positions can cancel in the force integral. The nondegenerate, static, weak-perturbation assumptions of [Part IV](/notes/physics/electric-fields-and-electronic-response/) apply to Eqs. (5)–(6).
 
 ## 5. The reciprocal relationship: moving a nucleus also changes the density
 
@@ -235,7 +235,7 @@ U(x,\mathcal E)&=\frac12kx^2-\frac12\sqrt{\Delta^2+4t^2}.
 \end{aligned}\tag{10}
 $$
 
-The last line is the ground-state potential energy: the first term is the restoring energy and the second is the lowest eigenvalue of the electronic Hamiltonian. Here the coupling $t$ is held constant; a more elaborate model could also allow it to depend on geometry. From Part V we know the population difference $q=n_A-n_B=-\Delta/\sqrt{\Delta^2+4t^2}$. Applying the Hellmann–Feynman theorem with respect to $x$ now gives
+The last line is the ground-state potential energy: the first term is the restoring energy and the second is the lowest eigenvalue of the electronic Hamiltonian. Here the coupling $t$ is held constant; a more elaborate model could also allow it to depend on geometry. From [Part V](/notes/physics/why-molecules-respond-differently/) we know the population difference $q=n_A-n_B=-\Delta/\sqrt{\Delta^2+4t^2}$. Applying the Hellmann–Feynman theorem with respect to $x$ now gives
 
 $$
 F_x=-kx-\frac{g}{2}q.
@@ -254,7 +254,7 @@ Why does $q$ appear in a force? The operator $\partial H_e/\partial x=(g/2)(\hat
   <figcaption><strong>Figure 6. Coupled electronic and nuclear response.</strong> Exact solutions of Eq. (10), using scaled units with $t=1$, $g=1.4$, $k=1.2$ and $d=1$. A change in the field biases the charge population, produces a force at the old equilibrium, and shifts the energy minimum. The dots denote equilibria of the model, not simulated molecular structures. The control compares static equilibria; no real-time nuclear path is implied. <a class="sf-full" href="/images/notes/electrons-and-nuclear-forces/coupled-model.svg">Static figure</a> · <a class="sf-full" href="/images/notes/electrons-and-nuclear-forces/coupled-model-sweep.gif">GIF animation</a></figcaption>
 </figure>
 
-Let $\kappa=\partial q/\partial\Delta$ be the charge response from Part V. Differentiating Eq. (11) at fixed $x$ gives the field-induced change in force:
+Let $\kappa=\partial q/\partial\Delta$ be the charge response from [Part V](/notes/physics/why-molecules-respond-differently/). Differentiating Eq. (11) at fixed $x$ gives the field-induced change in force:
 
 $$
 \frac{\partial F_x}{\partial\mathcal E}=\frac{gd}{2}\kappa
@@ -295,7 +295,7 @@ The second term is the contribution of structural relaxation in this harmonic, z
   <figcaption><strong>Figure 7. Clamped and relaxed polarizability.</strong> The same two-site model, shown near zero field. Allowing the nuclear coordinate to relax increases the dipole response. The slopes are calculated from Eq. (13); no thermal or rotational contribution is included. Vary the positive effective curvature while holding the electronic parameters fixed. This is a local weak-field model. <a class="sf-full" href="/images/notes/electrons-and-nuclear-forces/relaxation.svg">Static figure</a></figcaption>
 </figure>
 
-There is an important lesson here for interpreting a measured response. The fixed-geometry density kernel from Part IV describes an electronic adjustment. A measurement slow enough for nuclear motion can include additional structural changes. They are related, but they are not the same response function.
+There is an important lesson here for interpreting a measured response. The fixed-geometry density kernel from [Part IV](/notes/physics/electric-fields-and-electronic-response/) describes an electronic adjustment. A measurement slow enough for nuclear motion can include additional structural changes. They are related, but they are not the same response function.
 
 ## 7. From individual forces to the entire energy surface
 
@@ -410,7 +410,7 @@ Taking the negative derivative and using the density gives the attraction in Eq.
 <details markdown="1">
 <summary>B. A mixed-response formula directly from the eigenstates</summary>
 
-For a smooth nondegenerate eigenstate and two scalar parameters $a,b$, differentiate $\partial_a E=\langle\Psi_0|\partial_a\hat H|\Psi_0\rangle$ with respect to $b$ and insert the first-order state correction from Part IV. The result is
+For a smooth nondegenerate eigenstate and two scalar parameters $a,b$, differentiate $\partial_a E=\langle\Psi_0|\partial_a\hat H|\Psi_0\rangle$ with respect to $b$ and insert the first-order state correction from [Part IV](/notes/physics/electric-fields-and-electronic-response/). The result is
 
 $$
 \partial_b\partial_a E=\langle\Psi_0|\partial_b\partial_a\hat H|\Psi_0\rangle

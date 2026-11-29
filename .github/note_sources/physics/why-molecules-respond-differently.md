@@ -13,11 +13,11 @@ In [Part IV](/notes/physics/electric-fields-and-electronic-response/), we learne
 
 Not necessarily. A field is an instruction to change the potential energy of electrons; it is not an instruction specifying where the electrons must go. That depends on the molecule itself. A field that readily shifts charge in one structure may barely disturb another. The same molecule can also respond much more strongly along one direction than along another.
 
-We will use the two-site model from [Part I](/notes/physics/quantum-mechanics-of-molecules/), [Part II](/notes/physics/quantum-mechanics-of-chemical-bonds/), [Part III](/notes/physics/electron-density-and-dft/) and [Part IV](/notes/physics/electric-fields-and-electronic-response/) to see why, then return to the many-electron problem. Along the way, we will discover an important distinction between the response of the orbitals in a Kohn–Sham calculation and that of the self-consistent electron density. As in Part IV, the main subject is the static electronic response at fixed nuclear geometry and electron number, around a stable, isolated ground state with a well-defined linear response. We use atomic units unless stated otherwise. The symbol $v$ denotes electron potential energy, not electric potential $\phi$; an additional electrostatic potential contributes $\delta v=-\delta\phi$.
+We will use the two-site model from [Part I](/notes/physics/quantum-mechanics-of-molecules/), [Part II](/notes/physics/quantum-mechanics-of-chemical-bonds/), [Part III](/notes/physics/electron-density-and-dft/) and [Part IV](/notes/physics/electric-fields-and-electronic-response/) to see why, then return to the many-electron problem. Along the way, we will discover an important distinction between the response of the orbitals in a Kohn–Sham calculation and that of the self-consistent electron density. As in [Part IV](/notes/physics/electric-fields-and-electronic-response/), the main subject is the static electronic response at fixed nuclear geometry and electron number, around a stable, isolated ground state with a well-defined linear response. We use atomic units unless stated otherwise. The symbol $v$ denotes electron potential energy, not electric potential $\phi$; an additional electrostatic potential contributes $\delta v=-\delta\phi$.
 
 ## 1. The field is the input; the molecule determines the response
 
-Recall the response equation from Part IV:
+Recall the response equation from [Part IV](/notes/physics/electric-fields-and-electronic-response/):
 
 $$
 \delta n(\mathbf r)=\int\chi(\mathbf r,\mathbf r')\delta v(\mathbf r')\,d^3\mathbf r'.
@@ -74,7 +74,7 @@ The parameter $t$ measures hopping (Hamiltonian coupling) between the sites. The
 
 {% include scientific-figure.html id="torsion" kind="torsion" src="/images/notes/why-molecules-respond-differently/torsion.svg" title="Figure 2. Relative orbital orientation changes hopping." alt="Figure 2. Relative orbital orientation changes hopping." caption="An end-on schematic of two neighboring p orbitals, with solid lobes for A and dashed outlines for B. Blue and rose denote positive and negative wavefunction amplitudes, not charge. The projected axes motivate the idealized cosine dependence; orbital overlap and Hamiltonian hopping are different quantities." %}
 
-From Part III, the ground-state population difference $q=n_A-n_B$ and the energy gap are
+From [Part III](/notes/physics/electron-density-and-dft/), the ground-state population difference $q=n_A-n_B$ and the energy gap are
 
 $$
 q=-\frac{\Delta}{\Omega},\qquad \Omega=\sqrt{\Delta^2+4t^2}.
@@ -142,7 +142,7 @@ The first term is the density before applying the additional perturbation. The s
 
 ## 4. The same electron density can have a different response
 
-Part III introduced a two-electron model in which both sites have one electron on average, even as the strength of electron repulsion changes. This provides an instructive test of Eq. (2). Can two systems with the same site populations respond differently to a field? Yes, if the underlying interaction differs.
+[Part III](/notes/physics/electron-density-and-dft/) introduced a two-electron model in which both sites have one electron on average, even as the strength of electron repulsion changes. This provides an instructive test of Eq. (2). Can two systems with the same site populations respond differently to a field? Yes, if the underlying interaction differs.
 
 In the Hubbard dimer, two electrons can move between sites A and B, and placing both electrons on the same site costs an energy $U\ge0$. The hopping is still $t$. We can write the Hamiltonian as
 
@@ -172,7 +172,7 @@ This is not a counterexample to the Hohenberg–Kohn theorem. That theorem assum
 
 ## 5. Why the effective potential changes when electrons move
 
-The Lehmann representation gives the response of the full interacting quantum system. But directly calculating all of its many-electron excited states is expensive. Can we use the Kohn–Sham orbitals from Part III instead?
+The Lehmann representation gives the response of the full interacting quantum system. But directly calculating all of its many-electron excited states is expensive. Can we use the Kohn–Sham orbitals from [Part III](/notes/physics/electron-density-and-dft/) instead?
 
 Recall the Kohn–Sham equation for a local scalar potential:
 
@@ -220,7 +220,7 @@ We use operator notation in this equation: a kernel acting on a function denotes
 
 ## 6. The response of independent orbitals is not the response of the molecule
 
-If we temporarily treat the effective Kohn–Sham potential as a prescribed function, its orbitals form an independent-electron problem. We can calculate their response using the same perturbation theory as in Part IV. A one-electron perturbation mixes each occupied spin orbital $i$ with unoccupied spin orbitals $a$. Contributions from rotations within the occupied subspace cancel in the total density. With fixed integer occupations and a gap, we obtain
+If we temporarily treat the effective Kohn–Sham potential as a prescribed function, its orbitals form an independent-electron problem. We can calculate their response using the same perturbation theory as in [Part IV](/notes/physics/electric-fields-and-electronic-response/). A one-electron perturbation mixes each occupied spin orbital $i$ with unoccupied spin orbitals $a$. Contributions from rotations within the occupied subspace cancel in the total density. With fixed integer occupations and a gap, we obtain
 
 $$
 \chi_s(\mathbf r,\mathbf r')=-2\operatorname{Re}\sum_{i\in\mathrm{occ}}\sum_{a\in\mathrm{virt}}
@@ -307,7 +307,7 @@ We should also be careful about what is held fixed. If nuclei are allowed to mov
 
 We can now answer the question that opened the article. The response to a field is determined by the reference electronic system, not by field strength alone. Nuclear geometry and chemical state change the spectrum and the transition densities; electron interactions change the available charge redistribution patterns; self-consistent screening determines how independent-orbital responses combine with the induced potential. A permanent charge distribution or an orbital-energy gap, taken alone, cannot capture all of this information.
 
-So far we have kept nuclear coordinates fixed even when the electrons polarize. But the electrons attract the nuclei, and changing the electron density changes that attraction. In Part VI, we will use the Hellmann–Feynman theorem to find out exactly how this happens, and connect the response theory developed here to forces and molecular energy landscapes.
+So far we have kept nuclear coordinates fixed even when the electrons polarize. But the electrons attract the nuclei, and changing the electron density changes that attraction. In [Part VI](/notes/physics/electrons-and-nuclear-forces/), we will use the Hellmann–Feynman theorem to find out exactly how this happens, and connect the response theory developed here to forces and molecular energy landscapes.
 
 ## Optional mathematical notes
 
@@ -360,7 +360,7 @@ Expanding $|\delta i\rangle$ in virtual eigenstates recovers Eq. (11), so solvin
 <details markdown="1">
 <summary>Note D — A second view of screening from density-functional curvature</summary>
 
-Recall the density variational principle in Part III: $E_v[n]=F[n]+\int vn$, with $F[n]=T_s[n]+E_H[n]+E_{xc}[n]$. At a differentiable constrained minimum, $\delta F/\delta n+v=\mu$, where $\mu$ enforces fixed electron number. Linearizing this condition gives $F''\delta n+\delta v=\delta\mu$. Project out the constant-potential direction and restrict to the number-conserving, invertible response subspace. There, $\chi=-(F'')^{-1}$ and $\chi_s=-(T_s'')^{-1}$. Since $F''=T_s''+v_c+f_{xc}$, we recover $\chi^{-1}=\chi_s^{-1}-(v_c+f_{xc})$. This explains the screening relation as a statement about the curvature of the ground-state energy functional. The derivation is formal and assumes the functional derivatives and projected inverses exist; singular response modes require separate treatment.
+Recall the density variational principle in [Part III](/notes/physics/electron-density-and-dft/): $E_v[n]=F[n]+\int vn$, with $F[n]=T_s[n]+E_H[n]+E_{xc}[n]$. At a differentiable constrained minimum, $\delta F/\delta n+v=\mu$, where $\mu$ enforces fixed electron number. Linearizing this condition gives $F''\delta n+\delta v=\delta\mu$. Project out the constant-potential direction and restrict to the number-conserving, invertible response subspace. There, $\chi=-(F'')^{-1}$ and $\chi_s=-(T_s'')^{-1}$. Since $F''=T_s''+v_c+f_{xc}$, we recover $\chi^{-1}=\chi_s^{-1}-(v_c+f_{xc})$. This explains the screening relation as a statement about the curvature of the ground-state energy functional. The derivation is formal and assumes the functional derivatives and projected inverses exist; singular response modes require separate treatment.
 
 </details>
 

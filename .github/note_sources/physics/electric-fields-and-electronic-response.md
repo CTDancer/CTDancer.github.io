@@ -9,7 +9,7 @@ figure_scripts:
   - /assets/js/qm-response-visualizations.js
 ---
 
-In Part III, we saw that changing the potential energy of an electron at one site can change its probability of occupying another. This happens in real molecules too. Bring a positive charge close to a neutral molecule, and its electron cloud can shift toward that charge without the molecule gaining or losing an electron. We call this redistribution *electronic polarization*.
+In [Part III](/notes/physics/electron-density-and-dft/), we saw that changing the potential energy of an electron at one site can change its probability of occupying another. This happens in real molecules too. Bring a positive charge close to a neutral molecule, and its electron cloud can shift toward that charge without the molecule gaining or losing an electron. We call this redistribution *electronic polarization*.
 
 But how much does the density change? And why might a perturbation near one end of a molecule affect electrons at the other end? Answering these questions requires more than knowing the force on an electron. It requires knowing how the entire electronic quantum state responds to a change in its Hamiltonian.
 
@@ -33,7 +33,7 @@ An electron tends toward higher electric potential, which is lower *electron pot
 
 {% include scientific-figure.html id="field-and-potential" kind="field-and-potential" src="/images/notes/electric-fields-and-electronic-response/field-and-potential.svg" title="Figure 1. Electric field and electron potential energy." alt="Figure 1. Electric field and electron potential energy." caption="Uniform positive field in a one-dimensional schematic, choosing the potential zero at x = 0. The electric potential decreases while the electron potential energy increases. Force points left; no electron trajectory is implied." %}
 
-In quantum mechanics, the electron is not a point following a classical trajectory. Nevertheless, its potential energy enters the Hamiltonian in exactly the way we saw in Part I. Write the original electronic Hamiltonian as $\hat H_0$, including electron kinetic energy, electron–nucleus attraction, electron repulsion and any reference environment. If we apply an additional electrostatic potential $\delta\phi$, the new Hamiltonian is
+In quantum mechanics, the electron is not a point following a classical trajectory. Nevertheless, its potential energy enters the Hamiltonian in exactly the way we saw in [Part I](/notes/physics/quantum-mechanics-of-molecules/). Write the original electronic Hamiltonian as $\hat H_0$, including electron kinetic energy, electron–nucleus attraction, electron repulsion and any reference environment. If we apply an additional electrostatic potential $\delta\phi$, the new Hamiltonian is
 
 $$
 \textcolor{#306c53}{\hat H=\hat H_0+\hat V,\qquad \hat V=\sum_{i=1}^N\delta v(\mathbf r_i),\qquad \delta v=-e\,\delta\phi.}\tag{2}
@@ -143,7 +143,7 @@ Throughout the remainder of the article, we absorb the small factor $\lambda$ in
 
 ## 4. From wavefunction changes to density changes
 
-Equation (4) tells us how the quantum state changes. To find the density, recall from Part I that the density operator counts electrons at a given observation point:
+Equation (4) tells us how the quantum state changes. To find the density, recall from [Part I](/notes/physics/quantum-mechanics-of-molecules/) that the density operator counts electrons at a given observation point:
 
 $$
 \hat n(\mathbf r)=\sum_i\delta^{(3)}(\mathbf r-\mathbf r_i),\qquad
@@ -178,7 +178,7 @@ $$
 
 The function $T_m$ is called a *transition density*. Unlike $n_0$, it contains a different state on each side of the density operator. It describes the spatial pattern of the first-order density change associated with mixing these states, with the actual magnitude and sign determined by $c_m$. It is not the electron density of the excited state, nor the difference between that density and the ground-state density.
 
-For one electron, the delta function reduces this matrix element to a simple product, $T_m(\mathbf r)=\Psi_0^*(\mathbf r)\Psi_m(\mathbf r)$ (with a spin sum if needed). In a many-electron system, it involves the corresponding integral of the product of two many-electron wavefunctions over the remaining electron coordinates. This is the off-diagonal-in-state counterpart of the ordinary density formula from Part I; Note B connects it to the one-particle transition density matrix.
+For one electron, the delta function reduces this matrix element to a simple product, $T_m(\mathbf r)=\Psi_0^*(\mathbf r)\Psi_m(\mathbf r)$ (with a spin sum if needed). In a many-electron system, it involves the corresponding integral of the product of two many-electron wavefunctions over the remaining electron coordinates. This is the off-diagonal-in-state counterpart of the ordinary density formula from [Part I](/notes/physics/quantum-mechanics-of-molecules/); Note B connects it to the one-particle transition density matrix.
 
 To see what a transition density looks like, consider a one-dimensional electron confined by a harmonic potential. In dimensionless oscillator units the real ground and first excited wavefunctions are $\psi_0(x)=\pi^{-1/4}e^{-x^2/2}$ and $\psi_1(x)=\sqrt2\,x\psi_0(x)$. The ground state is symmetric, while the first excited state reverses sign across the center. Their product $T_1(x)=\sqrt2\,x|\psi_0(x)|^2$ has one positive and one negative lobe.
 
@@ -345,7 +345,7 @@ as $\epsilon\to0$ measures the response to that shape, assuming smoothness and c
 
 Finally, we should distinguish static electronic response from changes that involve nuclear rearrangement, electron exchange with an environment, or real transitions induced by light. Those processes require additional physical variables or a frequency-dependent response description. Close to degeneracy, the simple nondegenerate expansion may fail even for small fields.
 
-What we have gained is a precise answer to the question posed at the beginning. An external electrostatic potential changes the Hamiltonian; the change mixes the original electronic eigenstates; and their transition densities and excitation energies determine the resulting first-order density redistribution. The two-site model can also be extended to interacting electrons [5]. The next article will ask why the response itself changes when the molecule's geometry, chemical state, or internal electronic interactions change. That will bring us back to self-consistent density functional theory and the distinction between independent-electron and interacting response.
+What we have gained is a precise answer to the question posed at the beginning. An external electrostatic potential changes the Hamiltonian; the change mixes the original electronic eigenstates; and their transition densities and excitation energies determine the resulting first-order density redistribution. The two-site model can also be extended to interacting electrons [5]. The [next article](/notes/physics/why-molecules-respond-differently/) will ask why the response itself changes when the molecule's geometry, chemical state, or internal electronic interactions change. That will bring us back to self-consistent density functional theory and the distinction between independent-electron and interacting response.
 
 ## Optional mathematical notes
 
@@ -396,7 +396,7 @@ $$
 E^{(2)}=\langle\Psi_0|\hat V|\Psi^{(1)}\rangle=-\sum_{m\ne0}\frac{|\langle\Psi_m|\hat V|\Psi_0\rangle|^2}{\Delta E_m}.
 $$
 
-For a local scalar potential this equals $\frac12\iint\delta v\chi\delta v$ when $\lambda$ is absorbed into $\delta v$. Equivalently the Hellmann–Feynman identity along a differentiable normalized ground-state branch gives $dE(\lambda)/d\lambda=\int n_\lambda(\mathbf r)\delta v(\mathbf r)d^3\mathbf r$ for the family $v_0+\lambda\delta v$. Integrating this identity and expanding $n_\lambda$ gives Eq. (11). The identity will be developed further in the article on nuclear forces.
+For a local scalar potential this equals $\frac12\iint\delta v\chi\delta v$ when $\lambda$ is absorbed into $\delta v$. Equivalently the Hellmann–Feynman identity along a differentiable normalized ground-state branch gives $dE(\lambda)/d\lambda=\int n_\lambda(\mathbf r)\delta v(\mathbf r)d^3\mathbf r$ for the family $v_0+\lambda\delta v$. Integrating this identity and expanding $n_\lambda$ gives Eq. (11). The identity will be developed further in the [article on nuclear forces](/notes/physics/electrons-and-nuclear-forces/).
 
 </details>
 
