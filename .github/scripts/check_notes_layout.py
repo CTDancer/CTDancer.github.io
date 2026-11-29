@@ -62,5 +62,30 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator(".note-columns").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length") == 1
     assert page.locator(".note-content").bounding_box()["width"] <= 390
+    # Check both adjacent links on a middle installment at desktop and mobile sizes.
+    middle = "notes/physics/electron-density-and-dft/index.html"
+    page.set_viewport_size({"width": 1600, "height": 950})
+    load(page, middle)
+    page.locator(".note-toc").evaluate("(e)=>e.hidden=false")
+    pager = page.locator(".note-pager")
+    previous = pager.locator("a[rel=prev]")
+    following = pager.locator("a[rel=next]")
+    assert previous.get_attribute("href") == "/notes/physics/quantum-mechanics-of-chemical-bonds/"
+    assert following.get_attribute("href") == "/notes/physics/electric-fields-and-electronic-response/"
+    assert previous.locator(".note-pager__title").inner_text() == "What Is a Chemical Bond, Really?"
+    assert following.locator(".note-pager__title").inner_text() == "How Do Electric Fields Reshape Electronic Structure?"
+    assert previous.locator(".note-pager__label").evaluate("(e)=>getComputedStyle(e).color") == "rgb(48, 108, 83)"
+    assert previous.locator(".note-pager__title").evaluate("(e)=>getComputedStyle(e).color") == "rgb(101, 113, 123)"
+    assert previous.locator(".note-pager__title").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)") < previous.locator(".note-pager__label").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")
+    assert previous.bounding_box()["y"] == following.bounding_box()["y"]
+    assert previous.bounding_box()["x"] < following.bounding_box()["x"]
+    assert abs(pager.bounding_box()["x"] - page.locator(".note-content").bounding_box()["x"]) < 1
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert following.bounding_box()["y"] > previous.bounding_box()["y"]
+    assert pager.bounding_box()["width"] <= 390
+    assert following.evaluate("(e)=>e.scrollWidth <= e.clientWidth + 1")
+    page.emulate_media(media="print")
+    assert page.locator(".note-footer").evaluate("(e)=>getComputedStyle(e).display") == "none"
+    page.emulate_media(media="screen")
     browser.close()
 print("Four title-only categories, active navigation, wide reader and responsive layout verified.")

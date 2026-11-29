@@ -47,7 +47,27 @@
 
 .note-content table { display: block; width: max-content; }
 .note-content img { max-width: 100%; height: auto; }
-.note-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--note-border); }
+/* Reading-order navigation, aligned to the article rather than the TOC. */
+.note-body { min-width: 0; width: 100%; max-width: 68rem; }
+.note-footer { margin-top: 2.5rem; padding-top: 1.15rem; border-top: 1px solid var(--note-border); }
+.note-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; row-gap: 1rem; align-items: start; }
+.note-footer .note-pager__link { display: flex; flex-direction: column; gap: .28rem; min-width: 0; padding: .35rem 0; text-decoration: none; line-height: 1.45; }
+.note-pager__previous { grid-column: 1; text-align: left; }
+.note-pager__next { grid-column: 2; text-align: right; }
+.note-pager__label { display: block; font-size: .95rem; font-weight: 600; color: var(--note-green); }
+.note-pager__arrow { font-weight: 400; font-size: 1.04em; }
+.note-pager__title { display: block; font-size: .84rem; font-weight: 400; color: #65717b; overflow-wrap: anywhere; }
+.note-pager__link:hover .note-pager__label, .note-pager__link:focus-visible .note-pager__label { text-decoration: underline; text-underline-offset: .2em; }
+.note-pager__link:hover .note-pager__title, .note-pager__link:focus-visible .note-pager__title { color: var(--note-green); }
+.note-footer__index { margin-top: 1.6rem; text-align: center; font-size: .8rem; }
+.note-footer__index a { text-decoration: none; }
+.note-footer__index a:hover, .note-footer__index a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 38em) {
+  .note-pager { grid-template-columns: minmax(0, 1fr); }
+  .note-pager__next { grid-column: 1; }
+  .note-footer { margin-top: 1.8rem; }
+}
+@media print { .note-body { max-width: none; } }
 .publication-entry { margin: 1.25rem 0; padding: 0 0 1.25rem; border-bottom: 1px solid #dce8e0; }
 .publication-entry h3 { margin: .3rem 0; line-height: 1.4; }
 .publication-entry p { margin: .3rem 0; }

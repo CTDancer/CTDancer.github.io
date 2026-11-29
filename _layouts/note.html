@@ -11,9 +11,11 @@ layout: default
 </header>
 <div class="note-columns">
 <nav class="note-toc" aria-label="Table of contents" hidden><strong>On this page</strong><ol id="note-toc-list"></ol></nav>
+<div class="note-body">
 <article class="note-content" id="note-content">{{ content }}</article>
+{% include note-pager.html category=note_category %}
 </div>
-<footer class="note-footer"><a href="{{ '/notes/' | relative_url }}">← All learning notes</a></footer>
+</div>
 </main>
 <script defer src="{{ '/assets/js/notes.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/scientific-figure.js' | relative_url }}?v=2"></script>

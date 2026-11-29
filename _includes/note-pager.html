@@ -1,0 +1,41 @@
+{% comment %}Use the same category aliases and sort order as the Notes index. Never cross categories.{% endcomment %}
+{% assign pager_category = include.category %}
+{% assign ordered_blogs = site.notes | sort: "learning_order", "last" %}
+{% assign previous_blog = nil %}
+{% assign next_blog = nil %}
+{% assign found_current_blog = false %}
+{% for candidate in ordered_blogs %}
+  {% capture candidate_category %}{% include note-category.html category=candidate.category %}{% endcapture %}
+  {% assign candidate_category = candidate_category | strip %}
+  {% if candidate_category == pager_category %}
+    {% if found_current_blog %}
+      {% assign next_blog = candidate %}
+      {% break %}
+    {% elsif candidate.url == page.url %}
+      {% assign found_current_blog = true %}
+    {% else %}
+      {% assign previous_blog = candidate %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+<footer class="note-footer">
+  {% if found_current_blog %}
+    {% if previous_blog or next_blog %}
+    <nav class="note-pager" aria-label="Blog navigation">
+      {% if previous_blog %}
+      <a class="note-pager__link note-pager__previous" rel="prev" href="{{ previous_blog.url | relative_url | escape }}">
+        <span class="note-pager__label"><span class="note-pager__arrow" aria-hidden="true">←</span> Previous Blog</span>
+        <span class="note-pager__title">{{ previous_blog.title | escape }}</span>
+      </a>
+      {% endif %}
+      {% if next_blog %}
+      <a class="note-pager__link note-pager__next" rel="next" href="{{ next_blog.url | relative_url | escape }}">
+        <span class="note-pager__label">Next Blog <span class="note-pager__arrow" aria-hidden="true">→</span></span>
+        <span class="note-pager__title">{{ next_blog.title | escape }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  {% endif %}
+  <div class="note-footer__index"><a href="{{ '/notes/' | relative_url }}">All learning notes</a></div>
+</footer>
