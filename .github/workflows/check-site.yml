@@ -115,6 +115,43 @@ jobs:
           assert len(matches) == 1 and "Hubbard" in matches[0]["content"] and "screening" in matches[0]["content"]
           print("Part V: eight SVGs, four interactive figures, two GIFs and full-text search verified.")
           PY
+          python3 .github/scripts/prepare_note.py .github/note_sources/physics/electrons-and-nuclear-forces.md _notes/physics/electrons-and-nuclear-forces.md --check --rendered _site/notes/physics/electrons-and-nuclear-forces/index.html --tables 0 --rows 0 --headings 12
+          NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-nuclear-force-visualizations.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          slug = "electrons-and-nuclear-forces"
+          html = (root / f"notes/physics/{slug}/index.html").read_text()
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.figures, self.images, self.controls = [], [], 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "figure" and "data-sf-kind" in a:
+                      self.figures.append(a["data-sf-kind"])
+                  if tag == "img" and a.get("src", "").startswith(f"/images/notes/{slug}/"):
+                      self.images.append(a["src"])
+                  if tag == "input" and a.get("id", "").startswith("sf-control-"):
+                      self.controls += 1
+          p = Check()
+          p.feed(html)
+          assert len(p.figures) == len(set(p.figures)) == 9, p.figures
+          assert len(p.images) == 9 and p.controls == 4
+          for src in p.images:
+              path = root / src.lstrip("/")
+              assert path.is_file() and 'class="sf-math"' in path.read_text(), src
+          for name in ("coupled-model-sweep.gif", "nuclear-motion.gif"):
+              gif = root / f"images/notes/{slug}/{name}"
+              assert gif.read_bytes().startswith((b"GIF87a", b"GIF89a"))
+              assert name in html
+          notes = json.loads((root / "notes/search.json").read_text())
+          matches = [n for n in notes if n["title"] == "How Do Electrons Move Atomic Nuclei?"]
+          assert len(matches) == 1 and "Hellmann" in matches[0]["content"] and "Pulay" in matches[0]["content"]
+          print("Part VI: nine SVGs, four interactive figures, two GIFs and full-text search verified.")
+          PY
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -261,6 +298,7 @@ jobs:
           python3 -m playwright install --with-deps chromium
           python3 .github/scripts/check_response_figure_browser.py
           python3 .github/scripts/check_molecule_response_browser.py
+          python3 .github/scripts/check_nuclear_force_browser.py
           python3 .github/scripts/check_figure_browser.py
           python3 .github/scripts/check_bond_figure_browser.py
           python3 .github/scripts/check_dft_figure_browser.py

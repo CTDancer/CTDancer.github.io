@@ -75,11 +75,13 @@
     let value=Number(input.value),position=value,frameId=0,last=0,direction=1;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     function render(){const markup=spec.render(value);graph.innerHTML=markup;output.textContent=format(value);input.setAttribute('aria-valuetext',format(value));}
-    function stop(){if(frameId)cancelAnimationFrame(frameId);frameId=0;play.textContent='Play sweep';play.setAttribute('aria-pressed','false');}
+    const idleLabel=spec.playOnce?'Play time':'Play sweep';
+    play.textContent=idleLabel;
+    function stop(){if(frameId)cancelAnimationFrame(frameId);frameId=0;play.textContent=idleLabel;play.setAttribute('aria-pressed','false');}
     function safeRender(){try{render();return true}catch(error){stop();console.warn('Scientific figure update failed',error);return false;}}
-    function frame(now){if(!last||now-last>=100){last=now;position+=direction*(spec.max-spec.min)/72;if(position>=spec.max){position=spec.max;direction=-1}if(position<=spec.min){position=spec.min;direction=1}input.value=Number((spec.min+Math.round((position-spec.min)/spec.step)*spec.step).toFixed(6));const next=Number(input.value);if(next!==value){value=next;if(!safeRender())return;}}frameId=requestAnimationFrame(frame);}
+    function frame(now){if(!last||now-last>=100){last=now;position+=direction*(spec.max-spec.min)/72;if(position>=spec.max){position=spec.max;direction=-1}if(position<=spec.min){position=spec.min;direction=1}input.value=Number((spec.min+Math.round((position-spec.min)/spec.step)*spec.step).toFixed(6));const next=Number(input.value);if(next!==value){value=next;if(!safeRender())return;}if(spec.playOnce&&value>=spec.max){stop();return;}}frameId=requestAnimationFrame(frame);}
     input.addEventListener('input',()=>{stop();value=Number(input.value);position=value;safeRender()});
-    play.addEventListener('click',()=>{if(frameId){stop();return}last=0;position=value;play.textContent='Pause';play.setAttribute('aria-pressed','true');frameId=requestAnimationFrame(frame)});
+    play.addEventListener('click',()=>{if(frameId){stop();return}last=0;if(spec.playOnce){direction=1;if(value>=spec.max){value=spec.min;input.value=value;if(!safeRender())return;}}position=value;play.textContent='Pause';play.setAttribute('aria-pressed','true');frameId=requestAnimationFrame(frame)});
     reset.addEventListener('click',()=>{stop();input.value=spec.initial;value=Number(input.value);position=value;direction=1;safeRender()});
     if(reduced.addEventListener)reduced.addEventListener('change',e=>{if(e.matches)stop()});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
