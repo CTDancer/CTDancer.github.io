@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path("_site")
 html = (root / "notes/physics/quantum-mechanics-of-molecules/index.html").read_text()
-assert "mathjax@3.2.1/es5/tex-svg.js" in html
+assert "mathjax@3.2.1/es5/tex-svg-full.js" in html
 assert "/assets/js/scientific-figure.js" in html
 # Inline the deployed assets, avoiding external network variability in tests.
 html = re.sub(r'<script\b[^>]*src=[^>]*>\s*</script>', '', html)
@@ -13,7 +13,7 @@ html = re.sub(r'<link\b[^>]*rel="stylesheet"[^>]*>', '', html)
 html = html.replace("</head>", "<style>" + (root / "assets/css/notes.css").read_text() + "</style></head>")
 sources = [
     root / "assets/js/mathjax-config.js",
-    Path(".github/figure-tools/node_modules/mathjax-full/es5/tex-svg.js"),
+    Path(".github/figure-tools/node_modules/mathjax-full/es5/tex-svg-full.js"),
     root / "assets/js/scientific-figure.js",
     root / "assets/js/qm-visualizations.js",
     root / "assets/js/qm-v3-visualizations.js",

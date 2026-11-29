@@ -11,7 +11,7 @@ html = re.sub(r'<link\b[^>]*rel="stylesheet"[^>]*>', '', html)
 html = html.replace("</head>", "<style>" + (root / "assets/css/notes.css").read_text() + "</style></head>")
 sources = [
     root / "assets/js/mathjax-config.js",
-    Path(".github/figure-tools/node_modules/mathjax-full/es5/tex-svg.js"),
+    Path(".github/figure-tools/node_modules/mathjax-full/es5/tex-svg-full.js"),
     root / "assets/js/scientific-figure.js",
     root / "assets/js/qm-bond-visualizations.js",
 ]

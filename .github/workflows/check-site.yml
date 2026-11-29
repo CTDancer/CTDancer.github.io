@@ -76,6 +76,44 @@ jobs:
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-bond-visualizations.js
           python3 .github/scripts/prepare_note.py .github/note_sources/physics/electron-density-and-dft.md _notes/physics/electron-density-and-dft.md --check --rendered _site/notes/physics/electron-density-and-dft/index.html --tables 1 --rows 5 --headings 10
           NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-dft-visualizations.js
+          python3 .github/scripts/prepare_note.py .github/note_sources/physics/electric-fields-and-electronic-response.md _notes/physics/electric-fields-and-electronic-response.md --check --rendered _site/notes/physics/electric-fields-and-electronic-response/index.html --tables 0 --rows 0 --headings 10
+          NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-response-visualizations.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          page = root / "notes/physics/electric-fields-and-electronic-response/index.html"
+          class Response(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.figures = []
+                  self.images = []
+                  self.controls = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "figure" and "data-sf-kind" in a:
+                      self.figures.append(a["data-sf-kind"])
+                  if tag == "img" and a.get("src", "").startswith("/images/notes/electric-fields-and-electronic-response/"):
+                      self.images.append(a["src"])
+                  if tag == "input" and a.get("id", "").startswith("sf-control-"):
+                      self.controls += 1
+          parser = Response()
+          html = page.read_text()
+          parser.feed(html)
+          assert len(parser.figures) == len(set(parser.figures)) == 8, parser.figures
+          assert len(parser.images) == 8 and parser.controls == 3
+          for src in parser.images:
+              image = root / src.lstrip("/")
+              assert image.is_file() and 'class="sf-math"' in image.read_text(), src
+          gif = root / "images/notes/electric-fields-and-electronic-response/oscillator-polarization-sweep.gif"
+          assert gif.read_bytes().startswith((b"GIF87a", b"GIF89a"))
+          assert "oscillator-polarization-sweep.gif" in html
+          notes = json.loads((root / "notes/search.json").read_text())
+          matches = [n for n in notes if n["title"] == "How Do Electric Fields Reshape Electronic Structure?"]
+          assert len(matches) == 1 and "Lehmann" in matches[0]["content"]
+          print("Part IV: eight SVGs, three interactive figures, GIF and full-text search verified.")
+          PY
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -184,6 +222,7 @@ jobs:
         run: |
           python3 -m pip install playwright==1.57.0
           python3 -m playwright install --with-deps chromium
+          python3 .github/scripts/check_response_figure_browser.py
           python3 .github/scripts/check_figure_browser.py
           python3 .github/scripts/check_bond_figure_browser.py
           python3 .github/scripts/check_dft_figure_browser.py
