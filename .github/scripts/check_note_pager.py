@@ -45,6 +45,7 @@ class Pager(HTMLParser):
         self.label = None
         self.links = []
         self.nav_count = 0
+        self.positions = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -52,7 +53,9 @@ class Pager(HTMLParser):
         if tag == "nav" and "note-pager" in classes:
             self.inside = True
             self.nav_count += 1
-            assert a.get("aria-label") == "Blog navigation"
+            position = "top" if "note-pager--top" in classes else "bottom"
+            self.positions.append(position)
+            assert a.get("aria-label") == ("Blog navigation at start" if position == "top" else "Blog navigation at end")
         if self.inside and tag == "a":
             self.current = [a.get("rel"), a.get("href"), []]
         if self.current is not None and tag == "span" and "note-pager__title" in classes:
@@ -87,6 +90,7 @@ for group in index.groups:
             expected.append(("prev", *group[i-1]))
         if i+1 < len(group):
             expected.append(("next", *group[i+1]))
-        assert parser.links == expected, (url, parser.links, expected)
-        assert parser.nav_count == bool(expected), url
+        assert parser.links == expected * 2, (url, parser.links, expected * 2)
+        assert parser.nav_count == (2 if expected else 0), url
+        assert parser.positions == (["top", "bottom"] if expected else []), url
 print(f"Previous/next Blog navigation verified on all {len(seen)} published notes.")

@@ -18,10 +18,11 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-<footer class="note-footer">
+{% assign pager_position = include.position | default: "bottom" %}
+{% if pager_position == "bottom" %}<footer class="note-footer">{% endif %}
   {% if found_current_blog %}
     {% if previous_blog or next_blog %}
-    <nav class="note-pager" aria-label="Blog navigation">
+    <nav class="note-pager note-pager--{{ pager_position }}" aria-label="Blog navigation at {% if pager_position == 'top' %}start{% else %}end{% endif %}">
       {% if previous_blog %}
       <a class="note-pager__link note-pager__previous" rel="prev" href="{{ previous_blog.url | relative_url | escape }}">
         <span class="note-pager__label"><span class="note-pager__arrow" aria-hidden="true">←</span> Previous Blog</span>
@@ -37,5 +38,7 @@
     </nav>
     {% endif %}
   {% endif %}
+{% if pager_position == "bottom" %}
   <div class="note-footer__index"><a href="{{ '/notes/' | relative_url }}">All learning notes</a></div>
 </footer>
+{% endif %}

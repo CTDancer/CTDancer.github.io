@@ -67,7 +67,17 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 1600, "height": 950})
     load(page, middle)
     page.locator(".note-toc").evaluate("(e)=>e.hidden=false")
-    pager = page.locator(".note-pager")
+    assert page.locator(".note-pager").count() == 2
+    top_pager = page.locator(".note-header .note-pager--top")
+    pager = page.locator(".note-footer .note-pager--bottom")
+    assert top_pager.count() == 1 and pager.count() == 1
+    assert top_pager.locator("a[rel=prev]").get_attribute("href") == pager.locator("a[rel=prev]").get_attribute("href")
+    assert top_pager.locator("a[rel=next]").get_attribute("href") == pager.locator("a[rel=next]").get_attribute("href")
+    assert top_pager.bounding_box()["y"] < page.locator(".note-content").bounding_box()["y"]
+    assert top_pager.bounding_box()["y"] + top_pager.bounding_box()["height"] < 950
+    for nav in (top_pager, pager):
+        assert abs(nav.locator(".note-pager__label").first.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)") - 1.15 * root_px) < .1
+        assert abs(nav.locator(".note-pager__title").first.evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)") - 1.00 * root_px) < .1
     previous = pager.locator("a[rel=prev]")
     following = pager.locator("a[rel=next]")
     assert previous.get_attribute("href") == "/notes/physics/quantum-mechanics-of-chemical-bonds/"
@@ -83,9 +93,12 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     assert following.bounding_box()["y"] > previous.bounding_box()["y"]
     assert pager.bounding_box()["width"] <= 390
+    assert top_pager.bounding_box()["width"] <= 390
+    assert top_pager.locator("a[rel=next]").bounding_box()["y"] > top_pager.locator("a[rel=prev]").bounding_box()["y"]
     assert following.evaluate("(e)=>e.scrollWidth <= e.clientWidth + 1")
     page.emulate_media(media="print")
     assert page.locator(".note-footer").evaluate("(e)=>getComputedStyle(e).display") == "none"
+    assert top_pager.evaluate("(e)=>getComputedStyle(e).display") == "none"
     page.emulate_media(media="screen")
     browser.close()
 print("Four title-only categories, active navigation, wide reader and responsive layout verified.")

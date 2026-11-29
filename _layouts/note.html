@@ -8,12 +8,13 @@ layout: default
 <h1>{{ page.title | escape }}</h1>
 {% if page.summary %}<p class="note-summary">{{ page.summary | escape }}</p>{% endif %}
 <p class="note-meta">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>
+{% include note-pager.html category=note_category position="top" %}
 </header>
 <div class="note-columns">
 <nav class="note-toc" aria-label="Table of contents" hidden><strong>On this page</strong><ol id="note-toc-list"></ol></nav>
 <div class="note-body">
 <article class="note-content" id="note-content">{{ content }}</article>
-{% include note-pager.html category=note_category %}
+{% include note-pager.html category=note_category position="bottom" %}
 </div>
 </div>
 </main>
