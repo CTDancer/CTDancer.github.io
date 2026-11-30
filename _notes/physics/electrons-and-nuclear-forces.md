@@ -302,7 +302,7 @@ We can now answer the opening question. A stretched molecule experiences a resto
 
 There is no need to assign a separate physical force to every chemical bond. The full electronic structure determines the energy landscape and the forces acting on all the nuclei. Bond stretching, bending, vibrational motion and chemical rearrangement are different ways of moving on such a landscape.
 
-So far we have considered potential energies at fixed or relaxed geometries, not the probabilities of configurations in a thermal environment. A chemical reaction in solution or in a biological system also involves fluctuations, entropy, competing pathways and the possibility of crossing a free-energy barrier. The final article in this series will ask how electric fields change reaction energies and barriers, and why stabilizing one molecular state is not necessarily the same as catalyzing a reaction.
+So far we have considered potential energies at fixed or relaxed geometries, not the probabilities of configurations in a thermal environment. A chemical reaction in solution or in a biological system also involves fluctuations, entropy, competing pathways and the possibility of crossing a free-energy barrier. [The final article in this series](/notes/physics/electric-fields-and-chemical-catalysis/) will ask how electric fields change reaction energies and barriers, and why stabilizing one molecular state is not necessarily the same as catalyzing a reaction.
 
 ## Optional mathematical notes
 
