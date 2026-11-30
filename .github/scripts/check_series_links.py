@@ -13,13 +13,14 @@ SLUGS = [
     "why-molecules-respond-differently",
     "electrons-and-nuclear-forces",
     "electric-fields-and-chemical-catalysis",
+    "the-mathematics-of-electric-fields",
 ]
-ROMANS = ["I", "II", "III", "IV", "V", "VI", "VII"]
+ROMANS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 URLS = [f"/notes/physics/{slug}/" for slug in SLUGS]
 TARGET = dict(zip(ROMANS, URLS))
 # Minimum numbers ensure the existing cross-references are not lost; future links
 # to new installments can be added without needing to reduce any checks.
-MINIMUM = [2, 10, 7, 9, 13, 19, 20]
+MINIMUM = [2, 10, 7, 9, 13, 19, 21, 3]
 
 
 class Check(HTMLParser):
@@ -84,7 +85,7 @@ for i, source in enumerate(URLS):
     check = Check()
     check.feed(page.read_text(encoding="utf-8"))
     # External scholarly titles are not cross-references to this series.
-    missing = re.findall(r"\bParts?\s+(?:VII|VI|IV|III|II|V|I)\b", " ".join(check.plain))
+    missing = re.findall(r"\bParts?\s+(?:VIII|VII|VI|IV|III|II|V|I)\b", " ".join(check.plain))
     assert not missing, (source, missing)
     count = 0
     for href, label, is_reference in check.links:
@@ -95,7 +96,7 @@ for i, source in enumerate(URLS):
             assert (ROOT / parsed.path.strip("/") / "index.html").is_file(), (source, href)
             if not is_reference:
                 count += 1
-                numeral = re.fullmatch(r"(?:Part )?(VII|VI|IV|III|II|V|I)", label)
+                numeral = re.fullmatch(r"(?:Part )?(VIII|VII|VI|IV|III|II|V|I)", label)
                 if numeral:
                     assert parsed.path == TARGET[numeral.group(1)], (source, label, href)
     assert count >= MINIMUM[i], (source, count, MINIMUM[i])

@@ -12,6 +12,7 @@ expected = [
     "/notes/physics/why-molecules-respond-differently/",
     "/notes/physics/electrons-and-nuclear-forces/",
     "/notes/physics/electric-fields-and-chemical-catalysis/",
+    "/notes/physics/the-mathematics-of-electric-fields/",
 ]
 
 class Check(HTMLParser):
@@ -52,4 +53,4 @@ assert [u for u in p.urls if u in expected] == expected, p.urls
 for url in expected:
     check_page(root / url.strip("/") / "index.html")
 
-print("Notes: reading order I, II, III, IV, V, VI, VII and hidden publication dates verified.")
+print("Notes: reading order I, II, III, IV, V, VI, VII, VIII and hidden publication dates verified.")

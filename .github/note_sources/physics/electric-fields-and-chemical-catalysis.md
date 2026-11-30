@@ -308,6 +308,8 @@ For a prescribed weak field, the difference between the reference reactant and t
 
 The seven articles in this series began with a wavefunction and ended with an experimentally testable picture of chemical reactivity. Along the way, we learned why a molecule needs quantum amplitudes, how a Hamiltonian encodes interactions, how chemical bonds emerge, why electron density is special in ground-state theory, and how density response translates into nuclear forces. Electrostatic catalysis connects these ideas to a familiar macroscopic observation: a chemical reaction can become dramatically faster when its molecular environment changes.
 
+For the mathematical structure and representations of source-free electrostatic fields, continue with [Part VIII: The Mathematics of Electric Fields](/notes/physics/the-mathematics-of-electric-fields/).
+
 The unifying lesson is to compare states, not merely fields. A molecule's reactivity depends on how the environment interacts with its electronic structure along the entire reaction, not simply on how strongly that environment attracts electrons in the starting structure.
 
 ## Optional mathematical notes

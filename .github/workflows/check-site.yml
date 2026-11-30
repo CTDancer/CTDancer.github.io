@@ -189,6 +189,43 @@ jobs:
           assert len(matches) == 1 and "preorganization" in matches[0]["content"] and "Stark" in matches[0]["content"]
           print("Part VII: eight SVGs, three interactive figures, two GIFs and full-text search verified.")
           PY
+          python3 .github/scripts/prepare_note.py .github/note_sources/physics/the-mathematics-of-electric-fields.md _notes/physics/the-mathematics-of-electric-fields.md --check --rendered _site/notes/physics/the-mathematics-of-electric-fields/index.html --tables 0 --rows 0 --headings 9
+          NODE_PATH="$PWD/.github/figure-tools/node_modules" node assets/js/qm-field-math-visualizations.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import json
+          root = Path("_site")
+          slug = "the-mathematics-of-electric-fields"
+          html = (root / f"notes/physics/{slug}/index.html").read_text()
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.figures, self.images, self.controls = [], [], 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "figure" and "data-sf-kind" in a:
+                      self.figures.append(a["data-sf-kind"])
+                  if tag == "img" and a.get("src", "").startswith(f"/images/notes/{slug}/"):
+                      self.images.append(a["src"])
+                  if tag == "input" and a.get("id", "").startswith("sf-control-"):
+                      self.controls += 1
+          p = Check()
+          p.feed(html)
+          assert len(p.figures) == len(set(p.figures)) == 13, p.figures
+          assert len(p.images) == 13 and p.controls == 5
+          for src in p.images:
+              path = root / src.lstrip("/")
+              assert path.is_file() and 'class="sf-math"' in path.read_text(), src
+          for name in ("rotation-sweep.gif", "conformal-sweep.gif", "poisson-kernel-sweep.gif"):
+              gif = root / f"images/notes/{slug}/{name}"
+              assert gif.read_bytes().startswith((b"GIF87a", b"GIF89a"))
+              assert name in html
+          notes = json.loads((root / "notes/search.json").read_text())
+          matches = [n for n in notes if n["title"] == "The Mathematics of Electric Fields"]
+          assert len(matches) == 1 and "Whittaker" in matches[0]["content"] and "Poisson" in matches[0]["content"]
+          print("Part VIII: thirteen SVGs, five interactive figures, three GIFs and full-text search verified.")
+          PY
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
@@ -339,6 +376,7 @@ jobs:
           python3 .github/scripts/check_molecule_response_browser.py
           python3 .github/scripts/check_nuclear_force_browser.py
           python3 .github/scripts/check_catalysis_browser.py
+          python3 .github/scripts/check_field_math_browser.py
           python3 .github/scripts/check_figure_browser.py
           python3 .github/scripts/check_bond_figure_browser.py
           python3 .github/scripts/check_dft_figure_browser.py
