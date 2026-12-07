@@ -354,13 +354,14 @@ jobs:
           parser.feed((root / "notes/physics/quantum-mechanics-of-molecules/index.html").read_text())
           assert len(parser.figures) == len(set(parser.figures)) == 8, parser.figures
           assert len(parser.images) == 8
-          assert parser.controls == 5
+          assert parser.controls == 4
           for img in parser.images:
               assert (root / img.lstrip("/")).is_file(), img
-          gif = root / "images/notes/quantum-mechanics-v3/interference-sweep.gif"
-          assert gif.read_bytes().startswith((b"GIF87a", b"GIF89a"))
-          assert "interference-sweep.gif" in (root / "notes/physics/quantum-mechanics-of-molecules/index.html").read_text()
-          print("Eight figures, five interactive controls, static images and GIF verified.")
+          assert "wavefunction-phase-v4" in parser.figures
+          assert "interference-v3" not in parser.figures
+          phase = root / "images/notes/quantum-mechanics-v3/wavefunction-phase-v4.svg"
+          assert phase.is_file() and phase.read_text().startswith("<svg")
+          print("Eight figures, four interactive controls, and static images verified.")
           PY
           python3 .github/scripts/test_note_style.py
           python3 .github/scripts/check_note_order.py
