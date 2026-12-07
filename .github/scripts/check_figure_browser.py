@@ -26,17 +26,18 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_content(html, wait_until="domcontentloaded")
-    page.wait_for_function('document.querySelectorAll(".sf-controls:not([hidden])").length === 5', timeout=30000)
-    assert page.locator("#note-content .note-math-inline mjx-container").count() == 200
-    assert page.locator("#note-content .note-math-display mjx-container").count() == 47
+    page.wait_for_function('document.querySelectorAll(".sf-controls:not([hidden])").length === 4', timeout=30000)
+    assert page.locator("#note-content .note-math-inline mjx-container").count() == 211
+    assert page.locator("#note-content .note-math-display mjx-container").count() == 51
     emphasized = page.locator("#note-content .note-math-emphasis")
-    assert emphasized.count() == 13
-    assert emphasized.locator("mjx-container").count() == 13
+    assert emphasized.count() == 16
+    assert emphasized.locator("mjx-container").count() == 16
     for label in emphasized.all():
         assert label.locator("mjx-container svg").evaluate("(e)=>getComputedStyle(e).color") == "rgb(48, 108, 83)"
         assert "\\boxed" not in label.get_attribute("data-tex")
         assert label.locator('[data-mml-node="menclose"]').count() == 0
-    for key, val in [("interference-v3", 180), ("born-oppenheimer", 3.5), ("orbital-interference", 180), ("density-marginalization", 1.4), ("coherence-v3", 180)]:
+    assert page.locator('figure[data-sf-kind="wavefunction-phase-v4"] img').count() == 1
+    for key, val in [("born-oppenheimer", 3.5), ("orbital-interference", 180), ("density-marginalization", 1.4), ("coherence-v3", 180)]:
         fig = page.locator(f'figure[data-sf-kind="{key}"]')
         slider = fig.locator("input")
         slider.evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))}', str(val))
@@ -58,4 +59,4 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 390, "height": 844})
     assert fig.locator(".sf-graphic").evaluate("(e)=>e.clientWidth<e.scrollWidth")
     browser.close()
-print("Browser: all 247 article equations, five sliders, playback/reset, and mobile figure overflow verified.")
+print("Browser: all 262 article equations, four sliders, playback/reset, and mobile figure overflow verified.")
