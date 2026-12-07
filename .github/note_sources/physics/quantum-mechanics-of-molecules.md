@@ -20,7 +20,7 @@ This article develops the mathematical language needed to describe molecular ele
 
 An electron in a hydrogen atom does not have a definite classical trajectory. If we prepare many hydrogen atoms in the same state and measure the position of the electron once in each atom, we obtain a distribution of positions. A probability density describes that distribution, but it does not fully specify the electron's quantum state. In particular, two electron states can have the same position distribution and different momenta.
 
-Electrons exhibit wave behavior, as observed in diffraction and interference experiments. A wave has a magnitude and a phase. The magnitude describes the strength of its amplitude, and the phase specifies its position within an oscillation cycle. Quantum mechanics describes the spatial state of an electron (with spin omitted for now) by a complex-valued **wavefunction** $\Psi(\mathbf r)$, where $\mathbf r=(x,y,z)$ is the position. At every position we can express the complex amplitude as
+Electrons exhibit wave behavior, as observed in diffraction and interference experiments. To describe an oscillating wave, we need its amplitude and its phase, which specifies where it is in the oscillation cycle. Quantum mechanics describes the spatial state of an electron (with spin omitted for now) by a complex-valued **wavefunction** $\Psi(\mathbf r)$, where $\mathbf r=(x,y,z)$ is the position. At every position we can express the complex amplitude as
 
 $$
 \boxed{\Psi(\mathbf r)=A(\mathbf r)e^{i\theta(\mathbf r)}.}
@@ -68,7 +68,7 @@ Here $d^3\mathbf r=dx\,dy\,dz$. The second equation normalizes the total probabi
 
 A wavefunction assigns a complex amplitude to each position in space. To manipulate quantum states and describe measurements other than position, we use the language of complex vectors.
 
-The mathematical space of these vectors is a **Hilbert space**, a complete inner product space in which vectors have well-defined lengths and overlaps. Completeness means that every Cauchy sequence of vectors converges within the space. A wavefunction is an infinite-dimensional example; finite-dimensional coordinate vectors use the same linear algebra.
+The mathematical space of these vectors is a **Hilbert space**, a complete inner product space in which vectors have well-defined lengths and overlaps. Completeness means that every Cauchy sequence of vectors converges within the space. The square-integrable spatial wavefunctions of a single electron form an infinite-dimensional Hilbert space, with the same basic linear algebra as finite-dimensional vectors.
 
 In **Dirac notation** (bra-ket notation), a quantum state vector is written as a *ket*, $|\Psi\rangle$. Its coordinates depend on the basis chosen to represent it. The ket denotes the state independently of that choice. In an orthonormal basis the coordinates form a column vector, and the corresponding *bra*, $\langle\Psi|$, is represented by its conjugate transpose. For a simple numerical vector,
 
@@ -204,7 +204,7 @@ $$
 \end{aligned}}
 $$
 
-The two negative differential operators describe electron and nuclear kinetic energy. The negative Coulomb term describes electron-nucleus attraction; the positive terms describe electron-electron and nucleus-nucleus repulsion, counting each like-particle pair once. There is no separate bond term: binding must emerge from the energies of the resulting quantum states.
+The first two terms are the electron and nuclear kinetic-energy operators. The negative Coulomb term describes electron-nucleus attraction; the positive terms describe electron-electron and nucleus-nucleus repulsion, counting each like-particle pair once. There is no separate bond term: binding must emerge from the energies of the resulting quantum states.
 
 {% include scientific-figure.html id="hamiltonian-v3" kind="hamiltonian-v3" src="/images/notes/quantum-mechanics-v3/hamiltonian-v3.svg" title="Figure 2. The five terms of the molecular Hamiltonian." alt="Two kinetic operators, electron–nucleus attraction, electron–electron repulsion, and nucleus–nucleus repulsion." caption="The kinetic terms describe spatial variation of the state in electron and nuclear coordinates. The Coulomb terms describe attraction and repulsion between charged particles. Positions are schematic." %}
 
@@ -370,7 +370,7 @@ $$
 \boxed{\langle V\rangle=\int v(\mathbf r)n(\mathbf r)\,d^3\mathbf r.}
 $$
 
-The local potential energy depends only on the spatial density. Kinetic energy, however, depends on derivatives of the wavefunction and can distinguish states with identical position densities, as in Section 1. A reduced description that retains more information than the density is therefore useful.
+The local potential energy depends only on the spatial density. Kinetic energy, however, depends on derivatives of the wavefunction. In the wave-packet example in Section 1, changing the magnitude of the wave number changes the kinetic energy without changing the position density. A reduced description that retains more information than the density is therefore useful.
 
 ## 7. The one-particle reduced density matrix
 
